@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assimilação RPG — Ficha de Infectado(a)</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root {
+  --parchment:    #f2e8d5;
+  --parchment-dk: #e0cfa8;
+  --ink:          #2c1a0e;
+  --ink-lt:       #5c3d1e;
+  --crimson:      #7a1e1e;
+  --teal:         #0f6e56;
+  --teal-lt:      #1a9e7a;
+  --amber:        #b87a18;
+  --border:       #8b5e2a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Crimson Text', Georgia, serif;
+  background: #1a0f06;
+  background-image:
+    radial-gradient(ellipse at 20% 50%, #2a1208 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, #0d1a10 0%, transparent 50%);
+  min-height: 100vh;
+  color: var(--ink);
+  padding: 2rem 1rem 4rem;
+}
+
+/* ── HEADER ── */
+.site-header { text-align: center; margin-bottom: 2rem; }
+.site-title {
+  font-family: 'Cinzel', serif;
+  color: var(--parchment);
+  font-size: 1.6rem;
+  letter-spacing: .25em;
+  text-shadow: 0 2px 16px rgba(15,110,86,.5);
+}
+.site-sub {
+  font-family: 'Special Elite', serif;
+  color: var(--teal-lt);
+  font-size: .8rem;
+  letter-spacing: .18em;
+  margin-top: .3rem;
+}
+
+/* ── SHEET ── */
+.sheet {
+  max-width: 980px;
+  margin: 0 auto;
+  background: var(--parchment);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  border: 1.5px solid var(--border);
+  border-radius: 4px;
+  box-shadow: 0 8px 48px rgba(0,0,0,.65), inset 0 0 80px rgba(139,94,42,.07);
+  padding: 2rem 2.2rem;
+}
+
+/* ── SECTION LABELS ── */
+.sec-label {
+  font-family: 'Cinzel', serif;
+  font-size: .62rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--parchment);
+  display: inline-block;
+  padding: .18rem .9rem .18rem .7rem;
+  margin-bottom: .75rem;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 50%, calc(100% - 7px) 100%, 0 100%);
+}
+.sec-label.red   { background: var(--crimson); }
+.sec-label.teal  { background: var(--teal); }
+.sec-label.amber { background: var(--amber); }
+.sec-label.ink   { background: var(--ink-lt); }
+
+/* ── FIELD ── */
+.fgroup { display: flex; flex-direction: column; gap: .08rem; margin-bottom: .7rem; }
+.flabel {
+  font-family: 'Special Elite', serif;
+  font-size: .64rem;
+  letter-spacing: .1em;
+  color: var(--ink-lt);
+  text-transform: uppercase;
+}
+.finput {
+  background: transparent;
+  border: none;
+  border-bottom: 1.5px solid var(--border);
+  font-family: 'Crimson Text', serif;
+  font-size: 1.05rem;
+  color: var(--ink);
+  padding: .18rem .3rem;
+  width: 100%;
+  outline: none;
+  transition: border-color .18s;
+}
+.finput:focus { border-color: var(--teal); }
+.finput::placeholder { color: #b8a080; font-style: italic; }
+textarea.finput {
+  resize: none;
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  padding: .4rem .5rem;
+  min-height: 48px;
+  line-height: 1.4;
+}
+textarea.finput:focus { border-color: var(--teal); }
+select.finput { cursor: pointer; appearance: auto; }
+
+/* ── GRID UTILS ── */
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2rem; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem 1.5rem; }
+.divider { border: none; border-top: 1px solid var(--border); opacity: .28; margin: 1.2rem 0; }
+
+/* ── APT GROUP TITLE ── */
+.apt-group {
+  font-family: 'Cinzel', serif;
+  font-size: .6rem;
+  letter-spacing: .18em;
+  color: var(--crimson);
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: .5rem;
+  margin-bottom: .5rem;
+}
+.apt-group::after { content:''; flex:1; height:1px; background:var(--crimson); opacity:.25; }
+.apt-group.teal   { color: var(--teal); }
+.apt-group.teal::after { background: var(--teal); }
+.apt-group.amber  { color: var(--amber); }
+.apt-group.amber::after { background: var(--amber); }
+
+/* ── DOT ROWS ── */
+.apt-item { display:flex; flex-direction:column; gap:.28rem; }
+.apt-name { font-family:'Special Elite',serif; font-size:.63rem; letter-spacing:.07em; color:var(--ink-lt); }
+.apt-dots { display:flex; gap:5px; align-items:center; }
+.apt-adj  { font-size:.58rem; font-style:italic; color:var(--amber); min-height:.75rem; }
+
+.sq {
+  width:15px; height:15px; border-radius:1px;
+  border:1.5px solid var(--border); background:var(--parchment-dk);
+  cursor:pointer; flex-shrink:0;
+  transition:background .13s, border-color .13s;
+}
+.sq.on { background:var(--teal); border-color:var(--teal); }
+.sq:hover:not(.on) { border-color:var(--teal); background:rgba(15,110,86,.15); }
+
+.dia {
+  width:13px; height:13px; border-radius:1px;
+  border:1.5px solid var(--border); background:var(--parchment-dk);
+  transform:rotate(45deg); cursor:pointer; flex-shrink:0;
+  transition:background .13s, border-color .13s;
+}
+.dia.on { background:var(--teal); border-color:var(--teal); }
+.dia:hover:not(.on) { border-color:var(--teal); background:rgba(15,110,86,.15); }
+
+/* ── SAÚDE ── */
+.saude-formula-hint {
+  font-family:'Special Elite',serif; font-size:.62rem;
+  color:var(--ink-lt); text-align:center; margin-bottom:.5rem; opacity:.75;
+}
+.saude-grid { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+.saude-nivel {
+  border:1px solid var(--border); border-radius:3px;
+  padding:.4rem .6rem; background:rgba(139,94,42,.04);
+}
+.saude-header {
+  display:flex; align-items:center; gap:.4rem;
+  font-family:'Cinzel',serif; font-size:.58rem; margin-bottom:.3rem;
+}
+.nivel-num {
+  width:17px; height:17px; border-radius:50%;
+  display:inline-flex; align-items:center; justify-content:center;
+  font-size:.55rem; font-weight:700; color:white; flex-shrink:0;
+}
+.nivel-num.n6,.nivel-num.n5 { background:#4a7c2f; }
+.nivel-num.n4,.nivel-num.n3 { background:#8b6914; }
+.nivel-num.n2,.nivel-num.n1 { background:var(--crimson); }
+.nivel-efeito {
+  font-size:.55rem; color:var(--ink-lt); font-style:italic;
+  margin-top:.2rem; font-family:'Crimson Text',serif;
+}
+.nivel-recuperacao {
+  font-size:.52rem; color:var(--teal); margin-top:.15rem;
+  font-family:'Special Elite',serif; letter-spacing:.04em;
+}
+.drops-row { display:flex; flex-wrap:wrap; gap:3px; margin-top:.25rem; }
+.drop { cursor:pointer; flex-shrink:0; }
+.drop svg path { transition: fill .12s, stroke .12s; }
+.drop.on  svg path { fill:var(--teal);        stroke:var(--teal); }
+.drop.off svg path { fill:var(--parchment-dk); stroke:var(--border); stroke-width:1; }
+
+/* ── CABO DE GUERRA ── */
+.cabo-box {
+  border:1px solid var(--border); border-radius:3px;
+  padding:.8rem 1rem; background:rgba(139,94,42,.05);
+}
+.cabo-title {
+  font-family:'Cinzel',serif; font-size:.6rem; letter-spacing:.2em;
+  color:var(--ink-lt); text-align:center; margin-bottom:.7rem; text-transform:uppercase;
+}
+.cabo-row { display:flex; align-items:center; gap:.4rem; }
+.cabo-side {
+  font-family:'Special Elite',serif; font-size:.65rem;
+  min-width:88px;
+}
+.cabo-side.det { color:var(--crimson); }
+.cabo-side.assim { color:var(--teal); text-align:right; }
+.cabo-track { flex:1; display:flex; gap:3px; justify-content:center; }
+.cabo-x {
+  width:22px; height:22px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.cabo-x svg { width:18px; height:18px; }
+.cabo-hint {
+  display:flex; justify-content:space-between;
+  font-size:.54rem; color:var(--ink-lt); font-style:italic; margin-top:.3rem;
+}
+.cabo-used-section { margin-top:.55rem; }
+.cabo-used-label {
+  font-family:'Special Elite',serif; font-size:.58rem;
+  color:var(--ink-lt); margin-bottom:.25rem;
+}
+.cabo-used-dots { display:flex; gap:3px; flex-wrap:wrap; }
+.pip {
+  width:13px; height:13px; border-radius:1px;
+  border:1.5px solid; background:var(--parchment-dk);
+  cursor:pointer; flex-shrink:0; transition:background .12s;
+}
+.pip.det  { border-color:var(--crimson); }
+.pip.det.on  { background:var(--crimson); }
+.pip.assim { border-color:var(--teal); }
+.pip.assim.on { background:var(--teal); }
+
+/* ── CARACTERÍSTICAS ── */
+.caract-list { display:flex; flex-direction:column; gap:.7rem; }
+.caract-card {
+  border:1px solid var(--border); border-radius:3px;
+  padding:.5rem .7rem; background:rgba(139,94,42,.04);
+  position:relative;
+}
+.caract-top { display:flex; gap:.4rem; align-items:center; margin-bottom:.25rem; }
+.caract-nome {
+  flex:1; background:transparent; border:none;
+  border-bottom:1px solid var(--border);
+  font-family:'Special Elite',serif; font-size:.85rem;
+  color:var(--ink); outline:none; padding:.1rem .2rem;
+}
+.caract-nome::placeholder { color:#b8a080; font-style:italic; font-size:.72rem; font-family:'Crimson Text',serif; }
+.caract-nome:focus { background:rgba(255,240,200,.2); }
+.caract-xp-sel {
+  background:transparent; border:none; border-bottom:1px solid var(--border);
+  font-family:'Cinzel',serif; font-size:.58rem; color:var(--crimson);
+  outline:none; cursor:pointer; max-width:56px;
+}
+.caract-req {
+  width:100%; background:transparent; border:none;
+  border-bottom:1px dashed rgba(139,94,42,.4);
+  font-family:'Crimson Text',serif; font-size:.78rem;
+  color:var(--amber); outline:none; padding:.1rem .2rem;
+  margin-bottom:.2rem;
+}
+.caract-req::placeholder { color:#c8a870; font-style:italic; }
+.caract-desc {
+  width:100%; background:transparent; border:none;
+  font-family:'Crimson Text',serif; font-size:.82rem;
+  color:var(--ink-lt); outline:none; resize:none; min-height:30px;
+  padding:.1rem .2rem; line-height:1.3; font-style:italic;
+}
+.caract-desc::placeholder { color:#b8a080; }
+.caract-rem {
+  position:absolute; top:.3rem; right:.4rem;
+  background:transparent; border:none; color:var(--border);
+  cursor:pointer; font-size:.95rem; line-height:1; padding:0;
+}
+.caract-rem:hover { color:var(--crimson); }
+.add-btn {
+  display:flex; align-items:center; gap:.4rem;
+  background:transparent; border:1px dashed var(--border);
+  color:var(--ink-lt); font-family:'Special Elite',serif;
+  font-size:.65rem; letter-spacing:.1em; padding:.3rem .8rem;
+  border-radius:2px; cursor:pointer; width:100%; margin-top:.4rem;
+  transition:all .18s;
+}
+.add-btn:hover { border-color:var(--teal); color:var(--teal); }
+.xp-count {
+  font-family:'Special Elite',serif; font-size:.62rem;
+  margin-top:.4rem;
+}
+.xp-count.ok   { color:var(--teal); }
+.xp-count.over { color:var(--crimson); }
+.xp-count.neutral { color:var(--ink-lt); }
+
+/* ── ASSIMILAÇÕES ── */
+.assimil-list { display:flex; flex-direction:column; gap:.6rem; }
+.assimil-card {
+  border:1px solid var(--teal); border-radius:3px;
+  padding:.5rem .7rem; background:rgba(15,110,86,.04);
+  position:relative;
+}
+.assimil-top { display:flex; align-items:center; gap:.5rem; margin-bottom:.3rem; }
+.assimil-naipe { font-size:1rem; color:var(--teal); flex-shrink:0; line-height:1; }
+.assimil-tipo-sel {
+  background:transparent; border:none;
+  border-bottom:1px solid rgba(15,110,86,.4);
+  font-family:'Special Elite',serif; font-size:.65rem; color:var(--teal);
+  outline:none; cursor:pointer; flex:1;
+}
+.assimil-nivel-sel {
+  background:transparent; border:none;
+  border-bottom:1px solid rgba(15,110,86,.4);
+  font-family:'Cinzel',serif; font-size:.6rem; color:#0a5040;
+  outline:none; cursor:pointer; max-width:62px;
+}
+.assimil-nome {
+  width:100%; background:transparent; border:none;
+  border-bottom:1px solid rgba(15,110,86,.3);
+  font-family:'Special Elite',serif; font-size:.78rem;
+  color:var(--ink); outline:none; padding:.1rem .2rem;
+  margin-bottom:.18rem;
+}
+.assimil-nome::placeholder { color:rgba(15,110,86,.35); font-family:'Crimson Text',serif; font-style:italic; font-size:.72rem; }
+.assimil-efeito {
+  width:100%; background:transparent; border:none;
+  font-family:'Crimson Text',serif; font-size:.8rem;
+  color:var(--ink-lt); outline:none; resize:none;
+  min-height:28px; padding:.1rem .2rem; line-height:1.3;
+}
+.assimil-efeito::placeholder { color:rgba(15,110,86,.28); font-style:italic; }
+.assimil-rem {
+  position:absolute; top:.3rem; right:.4rem;
+  background:transparent; border:none; color:rgba(15,110,86,.3);
+  cursor:pointer; font-size:.95rem; line-height:1; padding:0;
+}
+.assimil-rem:hover { color:var(--crimson); }
+
+/* ── INVENTÁRIO ── */
+.inv-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:.4rem; margin-bottom:.5rem; }
+.inv-slot {
+  border:1px solid var(--amber); border-radius:2px;
+  padding:.3rem .4rem; min-height:44px;
+  background:rgba(184,122,24,.04);
+}
+.inv-input {
+  background:transparent; border:none; outline:none; resize:none;
+  font-family:'Crimson Text',serif; font-size:.8rem;
+  color:var(--ink); width:100%; min-height:32px; line-height:1.3;
+}
+.inv-input::placeholder { color:#b8a080; font-size:.7rem; font-style:italic; }
+
+/* ── ANOTAÇÕES ── */
+.notes {
+  width:100%; background:rgba(139,94,42,.04);
+  border:1px solid var(--border); border-radius:3px;
+  padding:.6rem .7rem; font-family:'Crimson Text',serif;
+  font-size:.95rem; color:var(--ink); resize:vertical;
+  min-height:90px; outline:none; line-height:1.5;
+}
+.notes::placeholder { color:#b8a080; font-style:italic; }
+
+/* ── ACTIONS ── */
+.actions {
+  display:flex; justify-content:center; gap:1rem;
+  margin-top:2rem; flex-wrap:wrap;
+}
+.btn {
+  font-family:'Cinzel',serif; font-size:.68rem; letter-spacing:.14em;
+  padding:.55rem 1.5rem; border:1.5px solid var(--border);
+  background:transparent; color:var(--ink); border-radius:2px;
+  cursor:pointer; text-transform:uppercase; transition:all .18s;
+}
+.btn:hover { background:var(--ink); color:var(--parchment); }
+.btn.primary { background:var(--teal); border-color:var(--teal); color:white; }
+.btn.primary:hover { background:var(--teal-lt); border-color:var(--teal-lt); }
+.btn.danger { border-color:var(--crimson); color:var(--crimson); }
+.btn.danger:hover { background:var(--crimson); color:white; }
+
+.notice {
+  position:fixed; bottom:1.5rem; right:1.5rem;
+  background:var(--teal); color:white;
+  font-family:'Cinzel',serif; font-size:.68rem; letter-spacing:.1em;
+  padding:.5rem 1.1rem; border-radius:3px;
+  opacity:0; transition:opacity .3s; pointer-events:none; z-index:999;
+}
+.notice.show { opacity:1; }
+
+@media print {
+  body { background:white; padding:0; }
+  .actions,.notice { display:none; }
+}
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="site-title">ASSIMILAÇÃO RPG</div>
+  <div class="site-sub">Ficha de Infectado(a) · Versão Digital</div>
+</div>
+
+<div class="sheet" id="sheet">
+
+  <!-- ══ LOGO + NOME ══════════════════════════════════════════════════════ -->
+  <div style="text-align:center;margin-bottom:1.2rem;padding-bottom:.9rem;border-bottom:1px solid var(--border)">
+    <div style="font-family:'Cinzel',serif;font-size:1.9rem;letter-spacing:.3em;color:var(--crimson)">INFECTADO(A)</div>
+    <div style="font-family:'Special Elite',serif;font-size:.68rem;letter-spacing:.18em;color:var(--ink-lt);margin-top:.15rem">Assimilação RPG · Ficha de Personagem</div>
+  </div>
+
+  <!-- ══ IDENTIFICAÇÃO ════════════════════════════════════════════════════ -->
+  <div class="g2" style="margin-bottom:.8rem">
+    <div class="fgroup">
+      <label class="flabel">Nome</label>
+      <input class="finput" id="nome" placeholder="Nome do(a) Infectado(a)...">
+    </div>
+    <div class="fgroup">
+      <label class="flabel">Geração</label>
+      <select class="finput" id="geracao">
+        <option value="">— escolha —</option>
+        <option>Pré-Colapso (lembra o mundo antigo)</option>
+        <option>Geração-Colapso (5–12 anos durante o Colapso)</option>
+        <option>Pós-Colapso (só conhece o mundo novo)</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ══ ORIGENS ══════════════════════════════════════════════════════════ -->
+  <div style="margin-bottom:.5rem"><span class="sec-label red">Origens</span></div>
+  <div class="g2" style="margin-bottom:.8rem">
+    <div class="fgroup">
+      <label class="flabel">Evento Marcante</label>
+      <textarea class="finput" id="evento" placeholder="Acontecimento transformador — tragédia, superação, fato isolado que alterou sua visão de mundo..."></textarea>
+    </div>
+    <div class="fgroup">
+      <label class="flabel">Ocupação</label>
+      <textarea class="finput" id="ocupacao" placeholder="Arquétipo principal do(a) Infectado(a), pelo qual é conhecido(a). Ex: Clínico geral improvisado, Ex-Militar taciturno..."></textarea>
+    </div>
+  </div>
+
+  <!-- ══ PROPÓSITOS ════════════════════════════════════════════════════════ -->
+  <div style="margin-bottom:.5rem"><span class="sec-label red">Propósitos</span></div>
+  <div class="g2" style="margin-bottom:1.2rem">
+    <div>
+      <div class="fgroup">
+        <label class="flabel">Pessoal 1</label>
+        <input class="finput" id="pp1" placeholder="Meta individual — algo a conquistar, recuperar, entender ou superar...">
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Pessoal 2</label>
+        <input class="finput" id="pp2" placeholder="Segundo propósito pessoal...">
+      </div>
+    </div>
+    <div>
+      <div class="fgroup">
+        <label class="flabel">Coletivo 1</label>
+        <input class="finput" id="pc1" placeholder="Meta compartilhada com o grupo de Infectados...">
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Coletivo 2</label>
+        <input class="finput" id="pc2" placeholder="Segundo propósito coletivo...">
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ APTIDÕES ════════════════════════════════════════════════════════ -->
+  <div style="margin-bottom:.6rem"><span class="sec-label red">Aptidões</span></div>
+
+  <!-- INSTINTOS -->
+  <div style="margin-bottom:1rem">
+    <div class="apt-group">
+      Instintos
+      <small style="font-family:'Crimson Text';font-style:italic;font-size:.6rem;color:var(--ink-lt);letter-spacing:.02em">
+        1 ponto base em cada · +3 livres · máx 3 na criação · rola dados d6
+      </small>
+    </div>
+    <div class="g3" id="inst-grid"></div>
+  </div>
+
+  <div class="g2" style="margin-bottom:1rem">
+    <div>
+      <div class="apt-group teal">
+        Conhecimentos
+        <small style="font-family:'Crimson Text';font-style:italic;font-size:.6rem;color:var(--ink-lt);letter-spacing:.02em">
+          7 pts total com Práticas · máx 2 na criação · começam em 0
+        </small>
+      </div>
+      <div class="g3" id="con-grid"></div>
+    </div>
+    <div>
+      <div class="apt-group amber">
+        Práticas
+        <small style="font-family:'Crimson Text';font-style:italic;font-size:.6rem;color:var(--ink-lt);letter-spacing:.02em">
+          incluídas nos 7 pts · máx 2 na criação · começam em 0
+        </small>
+      </div>
+      <div class="g3" id="pra-grid"></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ CABO + SAÚDE ════════════════════════════════════════════════════ -->
+  <div class="g2" style="margin-bottom:1.2rem">
+
+    <!-- CABO DE GUERRA -->
+    <div>
+      <div style="margin-bottom:.5rem"><span class="sec-label red">Cabo de Guerra</span></div>
+      <div class="cabo-box">
+        <div class="cabo-title">Determinação ←→ Assimilação</div>
+        <div class="cabo-row">
+          <span class="cabo-side det" id="det-lbl">Det: 9</span>
+          <div class="cabo-track" id="cabo-track"></div>
+          <span class="cabo-side assim" id="assim-lbl">1 :Ass</span>
+        </div>
+        <div class="cabo-hint">
+          <span>← clique para ajustar o limite</span>
+          <span>soma = 10</span>
+        </div>
+        <div class="cabo-used-section">
+          <div class="cabo-used-label">Pontos de Determinação gastos <span style="font-size:.52rem;color:var(--ink-lt)">(clique para marcar)</span></div>
+          <div class="cabo-used-dots" id="det-usado"></div>
+        </div>
+        <div class="cabo-used-section" style="margin-top:.4rem">
+          <div class="cabo-used-label" style="color:var(--teal)">Pontos de Assimilação gastos</div>
+          <div class="cabo-used-dots" id="assim-usado"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SAÚDE -->
+    <div>
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:.5rem">
+        <span class="sec-label teal" style="margin-bottom:0">Saúde</span>
+        <span class="saude-formula-hint" style="margin:0;font-size:.6rem">
+          1 + Potência + Resolução = <strong id="saude-pts">3</strong> pts/nível
+        </span>
+      </div>
+      <div class="saude-grid" id="saude-grid"></div>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ CARACTERÍSTICAS + ASSIMILAÇÕES ══════════════════════════════════ -->
+  <div class="g2" style="margin-bottom:1.2rem">
+
+    <!-- CARACTERÍSTICAS -->
+    <div>
+      <div style="margin-bottom:.5rem"><span class="sec-label red">Características</span></div>
+      <p style="font-family:'Crimson Text';font-size:.72rem;color:var(--ink-lt);font-style:italic;margin-bottom:.6rem">
+        7 XP disponíveis para Características, Conhecimentos e Práticas adicionais.
+        Custos: 1–5 XP. Melhorar Conhecimento/Prática custa o dobro do nível desejado.
+      </p>
+      <div class="caract-list" id="caract-list"></div>
+      <button class="add-btn" onclick="addCaract()">+ Adicionar Característica</button>
+      <div class="xp-count neutral" id="xp-count">XP usados: 0 / 7</div>
+    </div>
+
+    <!-- ASSIMILAÇÕES -->
+    <div>
+      <div style="margin-bottom:.5rem"><span class="sec-label teal">Assimilações</span></div>
+      <p style="font-family:'Crimson Text';font-size:.72rem;color:var(--ink-lt);font-style:italic;margin-bottom:.6rem">
+        Cartas do baralho. Evolutivas (♥♦) surgem em harmonia com o parasita.
+        Adaptativas (♠) são neutras. Inoportunas (♣) causam desvantagens.
+      </p>
+      <div class="assimil-list" id="assimil-list"></div>
+      <button class="add-btn" onclick="addAssimil()" style="border-color:rgba(15,110,86,.4);color:var(--teal)">+ Adicionar Assimilação</button>
+    </div>
+
+  </div>
+
+  <hr class="divider">
+
+  <!-- ══ INVENTÁRIO + ANOTAÇÕES ══════════════════════════════════════════ -->
+  <div class="g2">
+    <div>
+      <div style="margin-bottom:.5rem"><span class="sec-label amber">Espaços de Inventário</span></div>
+      <div class="inv-grid" id="inv-grid"></div>
+      <p style="font-family:'Crimson Text';font-size:.65rem;color:var(--ink-lt);font-style:italic;margin-top:.3rem">
+        Vestuário, cantil e mochila são implícitos — não precisam ser anotados.
+      </p>
+    </div>
+    <div>
+      <div style="margin-bottom:.5rem"><span class="sec-label ink">Anotações</span></div>
+      <textarea class="notes" id="notas" placeholder="Vínculos, histórico, detalhes físicos, relíquias, anotações gerais..."></textarea>
+    </div>
+  </div>
+
+</div><!-- /sheet -->
+
+<div class="actions">
+  <button class="btn" onclick="saveLocal()">Salvar</button>
+  <button class="btn" onclick="loadLocal()">Carregar</button>
+  <button class="btn primary" onclick="window.print()">Imprimir / PDF</button>
+  <button class="btn" onclick="exportJSON()">Exportar JSON</button>
+  <button class="btn danger" onclick="resetSheet()">Limpar Ficha</button>
+</div>
+
+<div class="notice" id="notice">Salvo!</div>
+
+<script>
+// ── DADOS ─────────────────────────────────────────────────────────────────────
+const INST = [
+  {id:'influencia', name:'Influência', adjs:['Tímida','Equilibrada','Persuasiva','Magnética','Líder']},
+  {id:'percepcao',  name:'Percepção',  adjs:['Distraída','Atenta','Perspicaz','Aguçada','Vigilante']},
+  {id:'potencia',   name:'Potência',   adjs:['Fraca','Funcional','Forte','Poderosa','Titânica']},
+  {id:'reacao',     name:'Reação',     adjs:['Lenta','Esperta','Ágil','Veloz','Relâmpago']},
+  {id:'resolucao',  name:'Resolução',  adjs:['Vacilante','Estável','Determinada','Inquebr.','Indomável']},
+  {id:'sagacidade', name:'Sagacidade', adjs:['Ingênua','Razoável','Astuta','Brilhante','Gênial']},
+];
+const CON = [
+  {id:'biologia',   name:'Biologia',   adjs:['Leiga','Curiosa','Naturalista','Bióloga','Especialista']},
+  {id:'erudicao',   name:'Erudição',   adjs:['Leiga','Informada','Estudiosa','Erudita','Mestra']},
+  {id:'engenharia', name:'Engenharia', adjs:['Leiga','Entusiasta','Técnica','Engenheira','Inventora']},
+  {id:'geografia',  name:'Geografia',  adjs:['Leiga','Inexper.','Viajante','Exploradora','Geógrafa']},
+  {id:'medicina',   name:'Medicina',   adjs:['Leiga','P.Socorros','Estudiosa','Médica','Cirurgiã']},
+  {id:'seguranca',  name:'Segurança',  adjs:['Leiga','Precavida','Vigia','Protetora','Estrategista']},
+];
+const PRA = [
+  {id:'armas',         name:'Armas',         adjs:['Inábil','Aficionada','Habilidosa','Duelista','Armeira']},
+  {id:'atletismo',     name:'Atletismo',      adjs:['Inábil','Funcional','Praticante','Atleta','Alta-perf.']},
+  {id:'expressao',     name:'Expressão',      adjs:['Inábil','Acanhada','Comunicadora','Persuasiva','Encantadora']},
+  {id:'furtividade',   name:'Furtividade',    adjs:['Inábil','Discreta','Cuidadosa','Infiltradora','Ninja']},
+  {id:'manufaturas',   name:'Manufaturas',    adjs:['Inábil','Coordenada','Prendada','Artesã','Construtora']},
+  {id:'sobrevivencia', name:'Sobrevivência',  adjs:['Inábil','Campista','Escoteira','Patrulheira','Mateira']},
+];
+const SAUDE_NIVEIS = [
+  {n:6, name:'Saudável',      cls:'n6', recup:'Ativa Recuperação após repouso completo', efeito:''},
+  {n:5, name:'Escoriação',    cls:'n5', recup:'Ativa Recuperação após repouso completo', efeito:''},
+  {n:4, name:'Laceração',     cls:'n4', recup:'Ativa Recuperação após uma semana',       efeito:'Menos ✦ em todos os testes'},
+  {n:3, name:'Ferimentos',    cls:'n3', recup:'Ativa Recuperação após uma semana',       efeito:'Menos ✦ em todos os testes'},
+  {n:2, name:'Debilitação',   cls:'n2', recup:'Não regenera naturalmente. Exige tratamento médico', efeito:'Incapaz de agir, mantém consciência. Menos ✦✦ em todos os testes'},
+  {n:1, name:'Incapacitação', cls:'n1', recup:'Não regenera naturalmente. Exige tratamento médico', efeito:'Inconsciente. Qualquer Ação exige ✦✦ para ativar'},
+];
+const NAIPES = ['♥ Evolutiva (Copas)','♦ Evolutiva (Ouros)','♠ Adaptativa (Espadas)','♣ Inoportuna (Paus)'];
+const NAIPE_ICONS = {'♥ Evolutiva (Copas)':'♥','♦ Evolutiva (Ouros)':'♦','♠ Adaptativa (Espadas)':'♠','♣ Inoportuna (Paus)':'♣'};
+const NIVEIS_ASSIM = ['A','AA','AAA','AAAA','AAAAA','AAAAAA'];
+
+// ── ESTADO ────────────────────────────────────────────────────────────────────
+let ST = {
+  inst: {influencia:1,percepcao:1,potencia:1,reacao:1,resolucao:1,sagacidade:1},
+  con:  {biologia:0,erudicao:0,engenharia:0,geografia:0,medicina:0,seguranca:0},
+  pra:  {armas:0,atletismo:0,expressao:0,furtividade:0,manufaturas:0,sobrevivencia:0},
+  saude:{}, caboNivel:9, detUsado:0, assimUsado:0,
+  caract:[], assimil:[],
+  inv: Array(8).fill(''),
+};
+
+// ── APTIDÕES ──────────────────────────────────────────────────────────────────
+function buildAptGrid(list, group, containerId, dotClass) {
+  const c = document.getElementById(containerId);
+  c.innerHTML = '';
+  list.forEach(a => {
+    const val = ST[group][a.id] || 0;
+    const div = document.createElement('div');
+    div.className = 'apt-item';
+    div.innerHTML = `<span class="apt-name">${a.name}</span>
+      <div class="apt-dots" id="dots-${a.id}"></div>
+      <span class="apt-adj" id="adj-${a.id}">${val>0?a.adjs[val-1]:'—'}</span>`;
+    c.appendChild(div);
+    buildDotRow(a, group, dotClass);
+  });
+}
+
+function buildDotRow(a, group, dotClass) {
+  const row = document.getElementById('dots-'+a.id);
+  if (!row) return;
+  row.innerHTML = '';
+  const val = ST[group][a.id] || 0;
+  for (let i=1; i<=5; i++) {
+    const d = document.createElement('div');
+    d.className = dotClass + (i<=val?' on':'');
+    d.title = a.adjs[i-1] || '';
+    d.addEventListener('click', () => {
+      const cur = ST[group][a.id] || 0;
+      ST[group][a.id] = (cur===i) ? (group==='inst'?1:0) : i;
+      buildDotRow(a, group, dotClass);
+      document.getElementById('adj-'+a.id).textContent = ST[group][a.id]>0?a.adjs[ST[group][a.id]-1]:'—';
+      if (group==='inst') updateSaudePts();
+      autoSave();
+    });
+    row.appendChild(d);
+  }
+}
+
+// ── SAÚDE ─────────────────────────────────────────────────────────────────────
+function updateSaudePts() {
+  const pot = ST.inst.potencia || 1;
+  const res = ST.inst.resolucao || 1;
+  const pts = 1 + pot + res;
+  document.getElementById('saude-pts').textContent = pts;
+  buildSaudeGrid(pts);
+}
+
+function buildSaudeGrid(pts) {
+  const g = document.getElementById('saude-grid');
+  g.innerHTML = '';
+  SAUDE_NIVEIS.forEach(nv => {
+    const div = document.createElement('div');
+    div.className = 'saude-nivel';
+    let dropsHtml = '';
+    for (let i=0; i<pts; i++) {
+      const key = `n${nv.n}_${i}`;
+      const on = ST.saude[key] ? 'on' : 'off';
+      dropsHtml += `<div class="drop ${on}" data-key="${key}">
+        <svg width="18" height="23" viewBox="0 0 18 23" xmlns="http://www.w3.org/2000/svg">
+          <path d="M9,2 C9,2 1.5,11 1.5,16.5 a7.5,7.5 0 0,0 15,0 C16.5,11 9,2 9,2 Z"/>
+        </svg></div>`;
+    }
+    div.innerHTML = `
+      <div class="saude-header">
+        <span class="nivel-num ${nv.cls}">${nv.n}</span>
+        <strong>${nv.name}</strong>
+      </div>
+      <div class="drops-row">${dropsHtml}</div>
+      ${nv.efeito?`<div class="nivel-efeito">${nv.efeito}</div>`:''}
+      <div class="nivel-recuperacao">${nv.recup}</div>`;
+    div.querySelectorAll('.drop').forEach(d => {
+      d.addEventListener('click', () => {
+        const k = d.dataset.key;
+        ST.saude[k] = !ST.saude[k];
+        d.className = 'drop '+(ST.saude[k]?'on':'off');
+        autoSave();
+      });
+    });
+    g.appendChild(div);
+  });
+}
+
+// ── CABO ──────────────────────────────────────────────────────────────────────
+function buildCabo() {
+  const track = document.getElementById('cabo-track');
+  track.innerHTML = '';
+  const det = ST.caboNivel;
+  document.getElementById('det-lbl').textContent  = `Det: ${det}`;
+  document.getElementById('assim-lbl').textContent = `${10-det} :Ass`;
+  for (let i=0; i<10; i++) {
+    const isDet = i < det;
+    const x = document.createElement('div');
+    x.className = 'cabo-x';
+    const col = isDet ? '#8b1e1e' : '#0f6e56';
+    x.innerHTML = `<svg viewBox="0 0 18 18"><line x1="3" y1="3" x2="15" y2="15" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="15" y1="3" x2="3" y2="15" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+    x.title = isDet ? `Determinação ${i+1}` : `Assimilação ${i-det+1}`;
+    x.addEventListener('click', () => {
+      ST.caboNivel = (ST.caboNivel===i+1)?i:i+1;
+      ST.caboNivel = Math.max(1,Math.min(9,ST.caboNivel));
+      buildCabo(); autoSave();
+    });
+    track.appendChild(x);
+  }
+  buildPips('det-usado',  det,      'det',   'detUsado');
+  buildPips('assim-usado', 10-det,  'assim', 'assimUsado');
+}
+
+function buildPips(containerId, max, cls, stateKey) {
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  for (let i=0; i<max; i++) {
+    const p = document.createElement('div');
+    p.className = `pip ${cls}` + (i<ST[stateKey]?' on':'');
+    p.title = i<ST[stateKey]?'Gasto — clique para recuperar':'Disponível — clique para gastar';
+    p.addEventListener('click', () => {
+      ST[stateKey] = (i<ST[stateKey])?i:i+1;
+      buildPips(containerId, max, cls, stateKey);
+      autoSave();
+    });
+    el.appendChild(p);
+  }
+}
+
+// ── CARACTERÍSTICAS ───────────────────────────────────────────────────────────
+function addCaract(data) {
+  const d = data || {nome:'',xp:1,req:'',desc:''};
+  ST.caract.push(d);
+  const idx = ST.caract.length-1;
+  const list = document.getElementById('caract-list');
+  const el = document.createElement('div');
+  el.className = 'caract-card';
+  el.dataset.idx = idx;
+  el.innerHTML = `
+    <button class="caract-rem" title="Remover" onclick="removeCaract(this)">×</button>
+    <div class="caract-top">
+      <input class="caract-nome" placeholder="Nome da característica..."
+        value="${esc(d.nome)}" oninput="ST.caract[${idx}].nome=this.value;updateXP();autoSave()">
+      <select class="caract-xp-sel" title="Custo em XP"
+        onchange="ST.caract[${idx}].xp=+this.value;updateXP();autoSave()">
+        ${[1,2,3,4,5].map(n=>`<option value="${n}"${d.xp===n?' selected':''}>${n} XP</option>`).join('')}
+      </select>
+    </div>
+    <input class="caract-req" placeholder="Requisito (ex: Sagacidade 2+)..."
+      value="${esc(d.req||'')}" oninput="ST.caract[${idx}].req=this.value;autoSave()">
+    <textarea class="caract-desc" placeholder="Efeito da característica..." rows="2"
+      oninput="ST.caract[${idx}].desc=this.value;autoSave()">${esc(d.desc)}</textarea>`;
+  list.appendChild(el);
+  updateXP();
+}
+
+function removeCaract(btn) {
+  const el = btn.closest('.caract-card');
+  const idx = +el.dataset.idx;
+  ST.caract.splice(idx,1);
+  el.remove();
+  rebuildCaract();
+}
+function rebuildCaract() {
+  document.getElementById('caract-list').innerHTML='';
+  const s=[...ST.caract]; ST.caract=[];
+  s.forEach(d=>addCaract(d)); updateXP();
+}
+function updateXP() {
+  const used = ST.caract.reduce((s,c)=>s+(c.xp||0),0);
+  const el = document.getElementById('xp-count');
+  el.textContent = `XP usados: ${used} / 7`;
+  el.className = 'xp-count ' + (used>7?'over':used===7?'ok':'neutral');
+}
+
+// ── ASSIMILAÇÕES ──────────────────────────────────────────────────────────────
+function addAssimil(data) {
+  const d = data || {naipe:'♥ Evolutiva (Copas)',nivel:'A',nome:'',efeito:''};
+  ST.assimil.push(d);
+  const idx = ST.assimil.length-1;
+  const list = document.getElementById('assimil-list');
+  const el = document.createElement('div');
+  el.className = 'assimil-card';
+  el.dataset.idx = idx;
+  const naipeIcon = NAIPE_ICONS[d.naipe] || '♥';
+  el.innerHTML = `
+    <button class="assimil-rem" title="Remover" onclick="removeAssimil(this)">×</button>
+    <div class="assimil-top">
+      <span class="assimil-naipe" id="naipe-icon-${idx}">${naipeIcon}</span>
+      <select class="assimil-tipo-sel" onchange="ST.assimil[${idx}].naipe=this.value;document.getElementById('naipe-icon-${idx}').textContent=NAIPE_ICONS[this.value]||'♥';autoSave()">
+        ${NAIPES.map(n=>`<option value="${n}"${d.naipe===n?' selected':''}>${n}</option>`).join('')}
+      </select>
+      <select class="assimil-nivel-sel" onchange="ST.assimil[${idx}].nivel=this.value;autoSave()">
+        ${NIVEIS_ASSIM.map(n=>`<option value="${n}"${d.nivel===n?' selected':''}>${n}</option>`).join('')}
+      </select>
+    </div>
+    <input class="assimil-nome" placeholder="Nome da mutação / assimilação..."
+      value="${esc(d.nome)}" oninput="ST.assimil[${idx}].nome=this.value;autoSave()">
+    <textarea class="assimil-efeito" placeholder="Efeito e mecânica desta assimilação..." rows="2"
+      oninput="ST.assimil[${idx}].efeito=this.value;autoSave()">${esc(d.efeito)}</textarea>`;
+  list.appendChild(el);
+}
+
+function removeAssimil(btn) {
+  const el = btn.closest('.assimil-card');
+  const idx = +el.dataset.idx;
+  ST.assimil.splice(idx,1);
+  el.remove();
+  rebuildAssimil();
+}
+function rebuildAssimil() {
+  document.getElementById('assimil-list').innerHTML='';
+  const s=[...ST.assimil]; ST.assimil=[];
+  s.forEach(d=>addAssimil(d));
+}
+
+// ── INVENTÁRIO ────────────────────────────────────────────────────────────────
+function buildInv() {
+  const g = document.getElementById('inv-grid');
+  g.innerHTML = '';
+  for (let i=0; i<8; i++) {
+    const slot = document.createElement('div');
+    slot.className = 'inv-slot';
+    slot.innerHTML = `<textarea class="inv-input" placeholder="item..." rows="2"
+      oninput="ST.inv[${i}]=this.value;autoSave()">${esc(ST.inv[i]||'')}</textarea>`;
+    g.appendChild(slot);
+  }
+}
+
+// ── SAVE / LOAD ───────────────────────────────────────────────────────────────
+function gatherFields() {
+  ['nome','evento','ocupacao','geracao','pp1','pp2','pc1','pc2','notas'].forEach(id=>{
+    const el=document.getElementById(id); if(el) ST[id]=el.value;
+  });
+  document.querySelectorAll('.caract-card').forEach((el,i)=>{
+    if(!ST.caract[i]) ST.caract[i]={};
+    ST.caract[i].nome = el.querySelector('.caract-nome').value;
+    ST.caract[i].xp   = +el.querySelector('.caract-xp-sel').value;
+    ST.caract[i].req  = el.querySelector('.caract-req').value;
+    ST.caract[i].desc = el.querySelector('.caract-desc').value;
+  });
+  document.querySelectorAll('.assimil-card').forEach((el,i)=>{
+    if(!ST.assimil[i]) ST.assimil[i]={};
+    ST.assimil[i].naipe  = el.querySelector('.assimil-tipo-sel').value;
+    ST.assimil[i].nivel  = el.querySelector('.assimil-nivel-sel').value;
+    ST.assimil[i].nome   = el.querySelector('.assimil-nome').value;
+    ST.assimil[i].efeito = el.querySelector('.assimil-efeito').value;
+  });
+  document.querySelectorAll('.inv-input').forEach((el,i)=>{ ST.inv[i]=el.value; });
+  ST.notas = document.getElementById('notas').value;
+}
+
+function saveLocal() {
+  gatherFields();
+  localStorage.setItem('assimil_v2', JSON.stringify(ST));
+  showNotice('Ficha salva!');
+}
+function autoSave() {
+  try { gatherFields(); localStorage.setItem('assimil_v2_auto', JSON.stringify(ST)); } catch(e){}
+}
+function loadLocal() {
+  const raw = localStorage.getItem('assimil_v2') || localStorage.getItem('assimil_v2_auto');
+  if (!raw) { alert('Nenhuma ficha salva encontrada.'); return; }
+  applyState(JSON.parse(raw));
+  showNotice('Ficha carregada!');
+}
+
+function applyState(s) {
+  ST = Object.assign({}, ST, s);
+  // text fields
+  ['nome','evento','ocupacao','geracao','pp1','pp2','pc1','pc2','notas'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(el && s[id]!==undefined) el.value = s[id];
+  });
+  // aptidões
+  if(s.inst) Object.assign(ST.inst, s.inst);
+  if(s.con)  Object.assign(ST.con,  s.con);
+  if(s.pra)  Object.assign(ST.pra,  s.pra);
+  INST.forEach(a=>buildDotRow(a,'inst','sq'));
+  CON.forEach(a=>buildDotRow(a,'con','dia'));
+  PRA.forEach(a=>buildDotRow(a,'pra','dia'));
+  INST.forEach(a=>{ document.getElementById('adj-'+a.id).textContent = ST.inst[a.id]>0?a.adjs[ST.inst[a.id]-1]:'—'; });
+  CON.forEach(a=>{  document.getElementById('adj-'+a.id).textContent = ST.con[a.id]>0?a.adjs[ST.con[a.id]-1]:'—'; });
+  PRA.forEach(a=>{  document.getElementById('adj-'+a.id).textContent = ST.pra[a.id]>0?a.adjs[ST.pra[a.id]-1]:'—'; });
+  // saúde
+  if(s.saude) ST.saude = s.saude;
+  updateSaudePts();
+  // cabo
+  ST.caboNivel  = s.caboNivel  ?? 9;
+  ST.detUsado   = s.detUsado   ?? 0;
+  ST.assimUsado = s.assimUsado ?? 0;
+  buildCabo();
+  // características
+  document.getElementById('caract-list').innerHTML='';
+  ST.caract=[];
+  (s.caract||[]).forEach(d=>addCaract(d));
+  // assimil
+  document.getElementById('assimil-list').innerHTML='';
+  ST.assimil=[];
+  (s.assimil||[]).forEach(d=>addAssimil(d));
+  // inv
+  ST.inv = s.inv || Array(8).fill('');
+  buildInv();
+  if(s.notas) document.getElementById('notas').value = s.notas;
+}
+
+function exportJSON() {
+  gatherFields();
+  const nome = ST.nome || 'infectado';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(ST,null,2)],{type:'application/json'}));
+  a.download = `ficha_${nome.replace(/\s+/g,'-').toLowerCase()}.json`;
+  a.click();
+}
+
+function resetSheet() {
+  if (!confirm('Limpar toda a ficha? Isso apaga todos os dados.')) return;
+  ST = {
+    inst:{influencia:1,percepcao:1,potencia:1,reacao:1,resolucao:1,sagacidade:1},
+    con: {biologia:0,erudicao:0,engenharia:0,geografia:0,medicina:0,seguranca:0},
+    pra: {armas:0,atletismo:0,expressao:0,furtividade:0,manufaturas:0,sobrevivencia:0},
+    saude:{}, caboNivel:9, detUsado:0, assimUsado:0,
+    caract:[], assimil:[], inv:Array(8).fill(''),
+  };
+  applyState(ST);
+  document.getElementById('caract-list').innerHTML='';
+  document.getElementById('assimil-list').innerHTML='';
+  addCaract(); addCaract(); addCaract();
+  addAssimil();
+  showNotice('Ficha limpa!');
+}
+
+function showNotice(msg) {
+  const el = document.getElementById('notice');
+  el.textContent = msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'), 2200);
+}
+function esc(s) { return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+window.addEventListener('DOMContentLoaded', () => {
+  buildAptGrid(INST,'inst','inst-grid','sq');
+  buildAptGrid(CON, 'con', 'con-grid', 'dia');
+  buildAptGrid(PRA, 'pra', 'pra-grid', 'dia');
+  updateSaudePts();
+  buildCabo();
+  buildInv();
+  addCaract(); addCaract(); addCaract();
+  addAssimil();
+  // auto-load
+  const raw = localStorage.getItem('assimil_v2_auto');
+  if (raw) { try { applyState(JSON.parse(raw)); } catch(e){} }
+  // auto-save on any input
+  document.getElementById('sheet').addEventListener('input', autoSave);
+});
+</script>
+</body>
+</html>
